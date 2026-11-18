@@ -48,3 +48,25 @@ A simple `node xx.js` allows you to launch it on localhost.
 
 [MIT](https://choosealicense.com/licenses/mit/)
 
+
+## Challenge index
+
+All challenges live under `challenges/`, named `NN-topic`. Each folder is
+self-contained (source, `Dockerfile`/`package.json` where applicable, plus its
+writeup `WU.md`/`WU.pdf` and a `solve.py` when one exists).
+
+| Folder | Focus |
+|--------|-------|
+| `01-web-recon-reverse` | Web recon (robots.txt, redirects) chained into an ELF RC4 reverse stage |
+| `02-eval-filter-bypass` | `eval()` calculator with a keyword blocklist to bypass |
+| `03-latex-injection` | LaTeX injection via a CV-to-PDF generator |
+| `04-file-upload-bypass` | File upload filter bypass (extension / MIME checks) |
+| `05-eval-rce` | `eval()` RCE behind a fake admin cookie / sandbox |
+| `06-jwt-algorithm` | JWT RS256 header / algorithm confusion |
+| `07-command-injection` | `child_process` command injection |
+| `09-path-traversal` | Path traversal and error-message info disclosure |
+| `10-osint-ssrf` | OSINT finale plus an SSRF web component |
+| `11-php-file-upload` | PHP cookie-gated admin with an upload endpoint |
+| `bonus-cafeeee` | Bonus: caffeine calculator app |
+
+> Note: there is intentionally no `08`; the original set skipped the eighth slot.
