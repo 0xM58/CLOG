@@ -6,7 +6,8 @@ RUN rm package*.json
 
 COPY public ./public
 COPY names ./names
-COPY app.js ./app.js
+COPY flag.txt ./flag.txt
+COPY server.js ./server.js
 
 EXPOSE 3000
 USER node 
