@@ -37,9 +37,9 @@ const secret = {
     1 : {secret: "I'm passionate about coding"},
     2 : {secret: "My favorite color is blue"},
     3 : {secret: "I love to eat"},
-    4 : {secret: "Enzo is my secret crush"},
-    5 : {secret: "My GF is only 14"},
-    6 : {secret: "XD?"},
+    4 : {secret: "I still use sticky notes for my to-do list"},
+    5 : {secret: "I have never finished a CTF on time"},
+    6 : {secret: "I collect vintage keyboards"},
     147258 : {secret: "Password (encrypted) For Intranet : oAeCisG7B6YSTb5pMN0M69UU5WqCSIL0"},
 }
 
@@ -49,12 +49,12 @@ const avatar = {
 }
 
   const classmates = {
-    1: { name: 'Directeur', surname: 'M. SADOU', age: 23, phone_number: 1, avatar: 1, secret: 1},
-    2: { name: 'Lucas', surname: 'CHAPRON', age: 21, phone_number: 2, avatar: 2, secret: 2},
-    3: { name: 'Marc', surname: 'BERNARD', age: 23, phone_number: 3, avatar: 1, secret: 3},
-    4: { name: 'Enzo', surname: 'DENOUE', age: 22, phone_number: 4, avatar: 1, secret: 4},
-    5: { name: 'Bastien', surname: 'COUTAND', age: 30, phone_number: 5, avatar: 1, secret: 5},
-    6: { name: 'Copine', surname: 'ENZO', age: 14, phone_number: 6, avatar: 2, secret: 6},
+    1: { name: 'Alice', surname: 'EXAMPLE', age: 23, phone_number: 1, avatar: 1, secret: 1},
+    2: { name: 'Bob', surname: 'SAMPLE', age: 21, phone_number: 2, avatar: 2, secret: 2},
+    3: { name: 'Carol', surname: 'DEMO', age: 23, phone_number: 3, avatar: 1, secret: 3},
+    4: { name: 'Dave', surname: 'PLACEHOLDER', age: 22, phone_number: 4, avatar: 1, secret: 4},
+    5: { name: 'Erin', surname: 'FICTIONAL', age: 30, phone_number: 5, avatar: 1, secret: 5},
+    6: { name: 'Frank', surname: 'MOCKUP', age: 25, phone_number: 6, avatar: 2, secret: 6},
     458: { name: 'Secret', surname: 'Data', age: 99, phone_number: 7, avatar:1, secret: 147258},
   };
 
