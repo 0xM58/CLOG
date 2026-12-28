@@ -1,11 +1,14 @@
 {
-  "name": "md5",
+  "name": "clog-02-eval-filter-bypass",
   "version": "1.0.0",
+  "private": true,
   "main": ".server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node .server.js"
   },
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "dependencies": {
+    "body-parser": "^1.20.2",
+    "express": "^4.18.2",
+    "md5": "^2.3.0"
+  }
 }
