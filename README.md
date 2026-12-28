@@ -1,72 +1,69 @@
+# CLOG: Web Security Challenges
 
-#  Web Challenges - CLOG
+A collection of deliberately vulnerable web applications built in 2023 and 2024 for students of the Software Cybersecurity programme (CyberLog) at ENSIBS, a French engineering school.
 
-At the start of 2023, I set myself the goal of instilling a passion for Web pentesting in my fellow (mostly novice) students.
+The goal was to give students, many of them new to the field, a hands-on introduction to web penetration testing. The challenges favour variety of techniques and technologies over strict realism.
 
-This "project" has also enabled me to get to grips with web development, and to understand vulnerabilities perfectly well enough to embed them in source code. 
+> [!WARNING]
+> These applications are vulnerable by design, and several allow remote code execution. Run them only in an isolated environment and never expose them to the internet.
 
+## Challenges
 
+Each folder in `challenges/` contains the source code and a write-up (`WU.md` or `WU.pdf`), except the bonus app. **Write-ups contain full solutions and flags.** Some are in French.
 
+| # | Folder | Topic | Stack | Port |
+|---|--------|-------|-------|------|
+| 01 | `01-web-recon-reverse` | Web reconnaissance chained with an ELF/RC4 reverse engineering stage | PHP, MySQL | 8088 |
+| 02 | `02-eval-filter-bypass` | Bypassing a keyword blocklist in an `eval()` calculator | Node.js | 3000 |
+| 03 | `03-latex-injection` | LaTeX injection in a CV-to-PDF generator | Node.js, LaTeX | 4444 |
+| 04 | `04-file-upload-bypass` | File upload filter bypass | Node.js | 3000 |
+| 05 | `05-eval-rce` | Forged admin cookie, SSRF and `eval()` RCE | Node.js | 3000 |
+| 06 | `06-jwt-algorithm` | JWT verification bypass through JWK key injection | Node.js | 3000 |
+| 07 | `07-command-injection` | Multi-step intranet: IDOR, logic flaw and brute force | Node.js | 3000 |
+| 09 | `09-path-traversal` | Path traversal and information disclosure | Node.js | 3000 |
+| 10 | `10-osint-ssrf` | OSINT investigation followed by a web stage | Node.js | 4444 |
+| 11 | `11-php-file-upload` | PHP type juggling and file upload | PHP | - |
+| - | `bonus-cafeeee` | Caffeine calculator (not a security challenge) | HTML, JavaScript | - |
 
+There is no challenge 08.
 
-![Logo](https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2014/6/25/1403703365419/ad90ddbe-eac4-4021-9b6c-be40824248f3-2060x1236.jpeg?width=465&dpr=1&s=none)
+## Getting started
 
+### Node.js challenges (02 to 10)
+
+Requires Node.js 18 or later. For challenge 10, use the `WEB/` subfolder. Challenge 03 also needs a LaTeX distribution to generate PDFs.
+
+```bash
+cd challenges/06-jwt-algorithm
+npm install
+node server.js
+```
+
+The entry point is `server.js`, except for 02 (`.server.js`) and 03, 07 and 10 (`app.js`).
+
+Challenges 03, 05, 06, 07 and 09 also include a `Dockerfile`:
+
+```bash
+docker build -t clog-06 challenges/06-jwt-algorithm
+docker run --rm -p 127.0.0.1:3000:3000 clog-06
+```
+
+### Challenge 01
+
+```bash
+cd challenges/01-web-recon-reverse
+docker compose -f docker-compose-dev.yml up --build
+```
 
 ## Authors
 
-I didn't do this project alone, in fact I needed someone very good at deployment to get the challenge instances online and secure them correctly.
+- [M58](https://github.com/0xM58): project lead and challenge author
+- [PauvreTimo](https://github.com/pauvretimo): deployment and infrastructure
+- [Alleph](https://github.com/alleph): challenge author
+- Fabien: web part of challenge 01
 
-I also suggested to my colleagues to add challenges/technologies they found interesting.
-
-https://github.com/pauvretimo (deployment)
-
-https://github.com/alleph (challenge maker)
-
-## Important
-
-As I'm not an expert in Web development, please let me know if there are any unforeseen ways of solving the challenges :)
-
-The aim wasn't to make the challenges very realistic, but to touch on just about every kind of technology.
-
-
-## Documentation
-
-All challenges are developed in NodeJS for the backend. 
-Most of the files directly include the DockerFile and the .json package for rapid project launch.
-
-A simple `node xx.js` allows you to launch it on localhost.
-
-
-## Badges
-
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
-[![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/)
-[![AGPL License](https://img.shields.io/badge/license-AGPL-blue.svg)](http://www.gnu.org/licenses/agpl-3.0)
-
+Found an unintended solution? Please open an issue.
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
-
-
-## Challenge index
-
-All challenges live under `challenges/`, named `NN-topic`. Each folder is
-self-contained (source, `Dockerfile`/`package.json` where applicable, plus its
-writeup `WU.md`/`WU.pdf` and a `solve.py` when one exists).
-
-| Folder | Focus |
-|--------|-------|
-| `01-web-recon-reverse` | Web recon (robots.txt, redirects) chained into an ELF RC4 reverse stage |
-| `02-eval-filter-bypass` | `eval()` calculator with a keyword blocklist to bypass |
-| `03-latex-injection` | LaTeX injection via a CV-to-PDF generator |
-| `04-file-upload-bypass` | File upload filter bypass (extension / MIME checks) |
-| `05-eval-rce` | `eval()` RCE behind a fake admin cookie / sandbox |
-| `06-jwt-algorithm` | JWT RS256 header / algorithm confusion |
-| `07-command-injection` | `child_process` command injection |
-| `09-path-traversal` | Path traversal and error-message info disclosure |
-| `10-osint-ssrf` | OSINT finale plus an SSRF web component |
-| `11-php-file-upload` | PHP cookie-gated admin with an upload endpoint |
-| `bonus-cafeeee` | Bonus: caffeine calculator app |
-
-> Note: there is intentionally no `08`; the original set skipped the eighth slot.
+Released under the [MIT License](LICENSE).
