@@ -1,8 +1,18 @@
-const express = require('express');
-const app = express();
-const PORT = process.env.PORT || 3000;
-const path = require('path');
-const bodyParser = require('body-parser');
-var exec = require('child_process').exec;
-const sanitizeHtml = require('sanitize-html');
-const cookieParser = require('cookie-parser');
+{
+  "name": "clog-03-latex-injection",
+  "version": "1.0.0",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "htmlspecialchars": "^1.0.5",
+    "http-auth": "^4.2.0",
+    "http-auth-connect": "^1.0.6",
+    "lodash": "^4.17.21",
+    "node-latex": "^3.1.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
