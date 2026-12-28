@@ -5,10 +5,12 @@ RUN npm install
 RUN rm package*.json
 
 COPY public ./public
-COPY server.js ./server.js
-COPY mycv ./mycv
+COPY app.js ./app.js
 COPY input.tex ./input.tex
 
-EXPOSE 3000
+RUN apt-get update && apt-get install -y --no-install-recommends texlive-latex-extra texlive-fonts-recommended && rm -rf /var/lib/apt/lists/*
+RUN mkdir mycv && chown node:node mycv
+
+EXPOSE 4444
 USER node 
-CMD [ "node", "server.js" ]
+CMD [ "node", "app.js" ]
